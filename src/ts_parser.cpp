@@ -30,6 +30,11 @@ bool TsParser::Init(const std::wstring &file_path_w)
 
     for (auto &&ts_packet : ts_packets_)
     {
+        if (!ts_packet->ts_header)
+        {
+            continue;
+        }
+
         pids_.insert(ts_packet->ts_header->pid);
 
         if (pid_packet_map_.end() == pid_packet_map_.find(-2))
