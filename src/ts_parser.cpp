@@ -90,6 +90,11 @@ void TsParser::Deinit()
     }
 }
 
+const uint8_t *TsParser::GetFileData() const
+{
+    return file_data_;
+}
+
 size_t TsParser::GetFileSize() const
 {
     return file_size_;

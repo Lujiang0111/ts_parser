@@ -261,12 +261,11 @@ void TsParserGui::PreparePacketInfoTable(size_t filter_index, size_t sub_filter_
 std::shared_ptr<std::vector<std::string>> TsParserGui::GetPacketInfoTableRowStr(size_t row_index)
 {
     Gui::PacketInfo *packet_info = gui_->packet_info.get();
-    TsParser::TsPacket *first_ts_packet = packet_info->filtered_packets[0];
     TsParser::TsPacket *ts_packet = packet_info->filtered_packets[row_index];
 
     std::shared_ptr<std::vector<std::string>> row_strs = std::make_shared<std::vector<std::string>>(kTableColumnSize);
     row_strs->at(0) = fmt::format("{}", ts_packet->packet_index);
-    row_strs->at(1) = fmt::format("{:#x}", ts_packet->data - first_ts_packet->data);
+    row_strs->at(1) = fmt::format("{:#x}", ts_packet->data - ts_parser_->GetFileData());
     row_strs->at(2) = fmt::format("{0:<#5x} {0:<5d}", ts_packet->ts_header->pid);
     
     if (ts_packet->type_flags & TsParser::TsPacket::TypeFlags::kError)

@@ -127,6 +127,7 @@ public:
     bool Init(const std::wstring &file_path_w);
     void Deinit();
 
+    const uint8_t *GetFileData() const;
     size_t GetFileSize() const;
     size_t GetTsPacketSize() const;
     const std::set<int> &GetPids() const;
